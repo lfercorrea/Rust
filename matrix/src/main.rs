@@ -1,4 +1,8 @@
-use std::ops::{Add, Mul, Sub};
+use core::num;
+use std::{
+    f64, io,
+    ops::{Add, Mul, Sub},
+};
 
 use myrustlib::get_f64;
 
@@ -330,11 +334,34 @@ impl Matrix {
     }
 }
 
+fn read_usize(msg: &str) -> usize {
+    println!("{msg}");
+    let mut buf = String::with_capacity(10);
+    io::stdin().read_line(&mut buf).unwrap();
+
+    buf.trim().parse::<usize>().unwrap()
+}
+
 fn main() {
-    let a = Matrix::new(2, 2);
+    let a_rows = read_usize("Type the number of rows for matrix A:");
+    let a_cols = read_usize("Type the number of cols for matrix A:");
+    let b_rows = read_usize("Type the number of rows for matrix B:");
+    let b_cols = read_usize("Type the number of cols for matrix B:");
+    println!("Choose an operation (+, -, /, or *):");
+    let mut op = String::new();
+    io::stdin().read_line(&mut op).unwrap();
+    op.trim().parse::<String>().unwrap();
+
+    if matches!(op.as_str(), "/" | "*" | "-" | "+") {
+        println!("Invalid operation");
+    }
+
+    let a = Matrix::new(a_rows, a_cols);
     println!("Matrix A: {}", a);
-    let b = Matrix::new(2, 2);
+    let b = Matrix::new(b_rows, b_cols);
     println!("Matrix B: {}", b);
     let c = &a * &b;
+    print!("Matrix A: {}", a);
+    print!("Matrix B: {}", b);
     println!("(A*B) = Matrix C: {}", c);
 }
